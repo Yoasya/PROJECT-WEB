@@ -1,22 +1,22 @@
-version: "3.8"
-
 services:
   db:
     image: postgres:15
+    restart: always
     volumes:
       - postgres_data:/var/lib/postgresql/data
     environment:
-      POSTGRES_USER: swag_user
-      POSTGRES_PASSWORD: swag_password
-      POSTGRES_DB: swagcraft_db
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
 
   web:
     build: .
+    restart: always
     volumes:
       - ./static/uploads:/app/static/uploads
     environment:
-      - DATABASE_URL=postgresql://swag_user:swag_password@db:5432/swagcraft_db
-      - SECRET_KEY=your_very_secret_key_here
+      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+      - SECRET_KEY=${SECRET_KEY}
       - FLASK_DEBUG=0
     depends_on:
       - db
