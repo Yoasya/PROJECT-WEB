@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:15
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: swag_user
+      POSTGRES_PASSWORD: swag_password
+      POSTGRES_DB: swagcraft_db
+
+  web:
+    build: .
+    volumes:
+      - ./static/uploads:/app/static/uploads
+    environment:
+      - DATABASE_URL=postgresql://swag_user:swag_password@db:5432/swagcraft_db
+      - SECRET_KEY=your_very_secret_key_here
+      - FLASK_DEBUG=0
+    depends_on:
+      - db
+    ports:
+      - "5000:5000"
+
+volumes:
+  postgres_data:
